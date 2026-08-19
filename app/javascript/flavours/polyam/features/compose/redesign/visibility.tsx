@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -16,20 +16,19 @@ import {
 } from '@/flavours/polyam/actions/compose_typed';
 import type { ApiQuotePolicy } from '@/flavours/polyam/api_types/quotes';
 import type { StatusVisibility } from '@/flavours/polyam/api_types/statuses';
-import { Button } from '@/flavours/polyam/components/button/redesign';
-import {
-  Dropdown,
-  DropdownItem,
-  DropdownItemButton,
-} from '@/flavours/polyam/components/dropdown/redesign';
 import { Fieldset } from '@/flavours/polyam/components/form_fields';
 import {
   ToggleField,
   RadioButtonField,
 } from '@/flavours/polyam/components/form_fields/redesign';
 import type { IconProp } from '@/flavours/polyam/components/icon';
-import { Popover } from '@/flavours/polyam/components/popover';
-import { useToggle } from '@/flavours/polyam/hooks/useToggle';
+import {
+  Menu,
+  MenuList,
+  MenuButton,
+  MenuItemBase,
+  MenuItem,
+} from '@/flavours/polyam/components/menu';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
 import { selectComposeMentions, selectComposePrivacy } from './selectors';
@@ -38,8 +37,6 @@ import classes from './styles.module.scss';
 export const ComposeVisibility: React.FC = () => {
   const privacy = useAppSelector(selectComposePrivacy);
   const mentions = useAppSelector(selectComposeMentions);
-  const [trigger, setTrigger] = useState<HTMLElement | null>(null);
-  const [showMenu, { onToggle, onFalse }] = useToggle();
 
   return (
     <>
@@ -48,42 +45,31 @@ export const ComposeVisibility: React.FC = () => {
         defaultMessage='To:'
         description='Before button that indicates who a post is for (Public, Followers, mentioned people)'
       />
+      <Menu>
+        <MenuButton size='sm'>
+          {privacy !== 'private' && (
+            <FormattedMessage
+              id='privacy.public.short'
+              defaultMessage='Public'
+            />
+          )}
+          {privacy === 'private' && (
+            <FormattedMessage
+              id='compose.post.privacy.followers'
+              defaultMessage='Followers {count, plural, =0 {} one {+ # other} other {+ # others}}'
+              description='Count is # of other people mentioned in the post. If zero, just output "Followers".'
+              values={{ count: mentions.size }}
+            />
+          )}
+        </MenuButton>
 
-      <Button
-        size='sm'
-        onClick={onToggle}
-        ref={setTrigger}
-        aria-expanded={showMenu}
-      >
-        {privacy !== 'private' && (
-          <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
-        )}
-        {privacy === 'private' && (
-          <FormattedMessage
-            id='compose.post.privacy.followers'
-            defaultMessage='Followers {count, plural, =0 {} one {+ # other} other {+ # others}}'
-            description='Count is # of other people mentioned in the post. If zero, just output "Followers".'
-            values={{ count: mentions.size }}
-          />
-        )}
-      </Button>
-
-      <Popover
-        isOpen={showMenu}
-        onClose={onFalse}
-        reference={trigger}
-        placement='bottom-start'
-        offset={4}
-      >
-        {({ props }) => <ComposeVisibilityMenu {...props} />}
-      </Popover>
+        <ComposeVisibilityMenu />
+      </Menu>
     </>
   );
 };
 
-const ComposeVisibilityMenu: React.FC<Record<string, unknown>> = (
-  wrapperProps,
-) => {
+const ComposeVisibilityMenu: React.FC = () => {
   const privacy = useAppSelector(selectComposePrivacy);
   const defaultPrivacy = useAppSelector(
     (state) => state.compose.get('default_privacy') as StatusVisibility,
@@ -150,7 +136,7 @@ const ComposeVisibilityMenu: React.FC<Record<string, unknown>> = (
     }, [dispatch]);
 
   return (
-    <Dropdown {...wrapperProps} maxWidth={280}>
+    <MenuList placement='bottom-start' offset={4} maxWidth={280}>
       <Fieldset
         name='visibility'
         legend={
@@ -250,7 +236,7 @@ const ComposeVisibilityMenu: React.FC<Record<string, unknown>> = (
 
       <hr />
 
-      <DropdownItemButton
+      <MenuItem
         leadingIcon={ChatCircleIcon}
         onClick={handleSwitchToMessage}
       >
@@ -258,8 +244,8 @@ const ComposeVisibilityMenu: React.FC<Record<string, unknown>> = (
           id='compose.post.to_message'
           defaultMessage='Compose a message instead'
         />
-      </DropdownItemButton>
-    </Dropdown>
+      </MenuItem>
+    </MenuList>
   );
 };
 
@@ -274,7 +260,7 @@ const DropdownRadioCheckField: React.FC<
   const { ref, onWrapperClick } = useDropdownControl();
 
   return (
-    <DropdownItem onClick={onWrapperClick} disabled={disabled}>
+    <MenuItemBase onClick={onWrapperClick} disabled={disabled}>
       <RadioButtonField
         {...props}
         ref={ref}
@@ -283,7 +269,7 @@ const DropdownRadioCheckField: React.FC<
         disabled={disabled}
         wrapperClassName={classes.dropdownItemControl}
       />
-    </DropdownItem>
+    </MenuItemBase>
   );
 };
 
@@ -296,7 +282,7 @@ const DropdownToggleField: React.FC<
   const { ref, onWrapperClick } = useDropdownControl();
 
   return (
-    <DropdownItem
+    <MenuItemBase
       onClick={onWrapperClick}
       leadingIcon={icon}
       disabled={disabled}
@@ -309,7 +295,7 @@ const DropdownToggleField: React.FC<
         label={children}
         wrapperClassName={classes.dropdownItemControl}
       />
-    </DropdownItem>
+    </MenuItemBase>
   );
 };
 

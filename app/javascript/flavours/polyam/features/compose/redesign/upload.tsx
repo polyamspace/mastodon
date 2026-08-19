@@ -14,10 +14,7 @@ import {
 import { undoUploadCompose } from '@/flavours/polyam/actions/compose';
 import { openModal } from '@/flavours/polyam/actions/modal';
 import { IconButton } from '@/flavours/polyam/components/button/redesign';
-import {
-  DropdownItemButton,
-  DropdownPopover,
-} from '@/flavours/polyam/components/dropdown/redesign';
+import { MenuItem, MenuList } from '@/flavours/polyam/components/menu';
 import { useToggle } from '@/flavours/polyam/hooks/useToggle';
 import {
   createAppSelector,
@@ -108,7 +105,7 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
         />
       </IconButton>
 
-      <DropdownPopover
+      <MenuList
         isOpen={open}
         onClose={onFalse}
         reference={target}
@@ -116,7 +113,7 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
         offset={4}
         maxWidth={170}
       >
-        <DropdownItemButton
+        <MenuItem
           onClick={handleEdit}
           leadingIcon={attachment.description ? PencilIcon : PlusIcon}
         >
@@ -131,11 +128,11 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
               defaultMessage='Add alt text'
             />
           )}
-        </DropdownItemButton>
+        </MenuItem>
 
         <hr />
 
-        <DropdownItemButton
+        <MenuItem
           className={classes.mediaMenuDelete}
           onClick={handleDelete}
           leadingIcon={TrashIcon}
@@ -144,8 +141,8 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
             id='compose.upload.menu.delete'
             defaultMessage='Remove image'
           />
-        </DropdownItemButton>
-      </DropdownPopover>
+        </MenuItem>
+      </MenuList>
 
       {attachment.description && (
         <span className={classes.mediaAlt}>
