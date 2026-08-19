@@ -14,7 +14,11 @@ import {
 import { undoUploadCompose } from '@/flavours/polyam/actions/compose';
 import { openModal } from '@/flavours/polyam/actions/modal';
 import { IconButton } from '@/flavours/polyam/components/button/redesign';
-import { MenuItem, MenuList } from '@/flavours/polyam/components/menu';
+import {
+  MenuItem,
+  MenuItemDivider,
+  MenuList,
+} from '@/flavours/polyam/components/menu';
 import { useToggle } from '@/flavours/polyam/hooks/useToggle';
 import {
   createAppSelector,
@@ -115,7 +119,7 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
       >
         <MenuItem
           onClick={handleEdit}
-          leadingIcon={attachment.description ? PencilIcon : PlusIcon}
+          icon={attachment.description ? PencilIcon : PlusIcon}
         >
           {attachment.description ? (
             <FormattedMessage
@@ -130,12 +134,12 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
           )}
         </MenuItem>
 
-        <hr />
+        <MenuItemDivider />
 
         <MenuItem
           className={classes.mediaMenuDelete}
           onClick={handleDelete}
-          leadingIcon={TrashIcon}
+          icon={TrashIcon}
         >
           <FormattedMessage
             id='compose.upload.menu.delete'

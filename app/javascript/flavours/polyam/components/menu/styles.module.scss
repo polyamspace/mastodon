@@ -1,6 +1,6 @@
 @use '@/flavours/polyam/styles/mastodon/mixins';
 
-.menuCard {
+.card {
   @include mixins.elevation-1;
 
   display: flex;
@@ -23,11 +23,25 @@
   }
 }
 
-.popoverMenuCard {
+.popoverCard {
   width: 100%;
 }
 
-.menuItem {
+.itemGroupLabel {
+  @include mixins.type-label-sm;
+
+  color: var(--color-text-tertiary);
+  padding: var(--space-xs) var(--space-sm) 0;
+}
+
+.itemDivider {
+  height: 1px;
+  background-color: var(--color-border-primary);
+  margin: var(--space-2xs) var(--space-sm);
+  border: none;
+}
+
+.item {
   @include mixins.type-body-compact;
 
   --cursor: pointer;
@@ -59,8 +73,13 @@
     background-color: var(--color-bg-highlight);
   }
 
+  &:focus-visible {
+    outline: var(--outline-focus-default);
+    outline-offset: -2px;
+  }
+
   &:active:not([aria-disabled='true']),
-  .menuItemActive {
+  .itemActive {
     background-color: var(--color-bg-inverted);
     color: var(--color-text-inverted);
 
@@ -70,22 +89,18 @@
   }
 
   &:has(:disabled),
-  [aria-disabled='true'] {
+  &[aria-disabled='true'] {
     --cursor: not-allowed;
 
     opacity: 0.5;
   }
 }
 
-.menuItemIcon {
+.itemIcon {
   width: var(--space-5);
   height: var(--space-5);
 }
 
-.menu > hr {
-  height: 1px;
-  background-color: var(--color-border-primary);
-  margin: var(--space-1) var(--space-3);
-  border: none;
-  width: calc(100% - (2 * var(--space-3)));
+.itemTrailingContent {
+  margin-inline-start: auto;
 }
