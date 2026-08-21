@@ -18,7 +18,7 @@ import type { StatusVisibility } from '@/flavours/polyam/api_types/statuses';
 import {
   Menu,
   MenuList,
-  MenuButton,
+  MenuTrigger,
   MenuItemDivider,
   MenuItemGroup,
   MenuItem,
@@ -41,7 +41,7 @@ export const ComposeVisibility: React.FC = () => {
         description='Before button that indicates who a post is for (Public, Followers, mentioned people)'
       />
       <Menu>
-        <MenuButton size='sm'>
+        <MenuTrigger size='sm'>
           {privacy !== 'private' && (
             <FormattedMessage
               id='privacy.public.short'
@@ -56,7 +56,7 @@ export const ComposeVisibility: React.FC = () => {
               values={{ count: mentions.size }}
             />
           )}
-        </MenuButton>
+        </MenuTrigger>
 
         <ComposeVisibilityMenu />
       </Menu>
