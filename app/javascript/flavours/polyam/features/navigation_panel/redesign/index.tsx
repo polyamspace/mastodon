@@ -18,7 +18,7 @@ import { openNewComposer } from '@/flavours/polyam/reducers/slices/composer';
 import { selectUnreadNotificationGroupsCount } from '@/flavours/polyam/selectors/notifications';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
-import { NavigationAccountCard } from './account_card';
+import { NavigationAccountCardAndMenu } from './account_card_and_menu';
 import { NavigationFooterLinks } from './footer_links';
 import { NavigationHeader } from './header';
 import { NavigationLink } from './navigation_link';
@@ -103,7 +103,7 @@ export const RedesignNavigationPanel: React.FC<{ siteName?: string }> = ({
             </NavigationLink>
           </ul>
           <footer className={classes.footer}>
-            <NavigationAccountCard />
+            <NavigationAccountCardAndMenu />
             <NavigationFooterLinks siteName={siteName} />
           </footer>
         </>
