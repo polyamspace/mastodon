@@ -98,7 +98,7 @@ export const ComposeUpload: React.FC<{ id?: string; className?: string }> = ({
       <IconButton
         icon={DotsThreeIcon}
         size='sm'
-        color='neutral'
+        variant='solid'
         className={classes.mediaMenuButton}
         onClick={onToggle}
         ref={setTarget}

@@ -1,4 +1,3 @@
-import type React from 'react';
 import {
   createContext,
   use,
@@ -8,7 +7,7 @@ import {
   useState,
 } from 'react';
 
-import type { Merge } from 'type-fest';
+import type { PolymorphicProps } from '@/types/polymorphic';
 
 import { Button } from '../button/redesign';
 
@@ -274,19 +273,11 @@ export const Menu: React.FC<MenuProps> = ({
   return <MenuContext value={contextValue}>{children}</MenuContext>;
 };
 
-export type MenuTriggerProps<As extends React.ElementType = typeof Button> =
-  Merge<
-    React.ComponentProps<As>,
-    {
-      as?: As;
-    }
-  >;
-
 export const MenuTrigger = <As extends React.ElementType = typeof Button>({
   as: asComp,
   children,
   ...props
-}: MenuTriggerProps<As>) => {
+}: PolymorphicProps<object, As>) => {
   const Component = asComp ?? Button;
   const { menuTriggerProps } = useMenuContext();
   return (
@@ -314,7 +305,7 @@ export const MenuList = <As extends React.ElementType = 'div'>({
       reference={popover.reference}
       popoverElement={popover.popover}
       container={null}
-      {...props}
+      {...(props as React.ComponentPropsWithoutRef<As>)}
       {...menuListProps}
     >
       {type === 'navigation' ? <ul>{children}</ul> : children}

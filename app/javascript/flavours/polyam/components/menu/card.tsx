@@ -1,12 +1,10 @@
-import type { CSSProperties } from 'react';
 import { useLayoutEffect, useRef } from 'react';
 
 import classNames from 'classnames';
 
-import type { Merge } from 'type-fest';
-
 import { useBreakpoint } from '@/flavours/polyam/features/ui/hooks/useBreakpoint';
 import { useMergedRefs } from '@/flavours/polyam/hooks/useMergedRefs';
+import type { PolymorphicProps } from '@/types/polymorphic';
 
 import { BottomSheet } from '../bottom_sheet';
 import { Popover } from '../popover';
@@ -14,9 +12,8 @@ import type { PopoverProps } from '../popover';
 
 import classes from './styles.module.scss';
 
-export type MenuCardProps<As extends React.ElementType> = Merge<
+export type MenuCardProps<As extends React.ElementType> = PolymorphicProps<
   {
-    as?: As;
     children: React.ReactNode;
     className?: string;
     elevation?: 1 | 2;
@@ -24,7 +21,7 @@ export type MenuCardProps<As extends React.ElementType> = Merge<
     style?: React.CSSProperties;
     popover?: React.HTMLAttributes<As>['popover'];
   },
-  React.ComponentProps<As>
+  As
 >;
 
 export const MenuCard = <As extends React.ElementType = 'div'>({
@@ -65,7 +62,7 @@ export const MenuCard = <As extends React.ElementType = 'div'>({
           '--_max-card-width':
             typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth,
           ...style,
-        } as CSSProperties
+        } as React.CSSProperties
       }
     >
       {children}
@@ -123,7 +120,7 @@ export const PopoverMenuCard = <As extends React.ElementType>({
       {({ props: popoverChildProps }) => (
         <MenuCard
           {...popoverChildProps}
-          {...props}
+          {...(props as React.ComponentPropsWithoutRef<As>)}
           className={classNames(
             className,
             props.maxWidth && classes.popoverCard,
