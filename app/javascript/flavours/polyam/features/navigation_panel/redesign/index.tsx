@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { Button } from '@/flavours/polyam/components/button/redesign';
+import { useScrollSensor } from '@/flavours/polyam/hooks/useScrollSensor';
 import { useIdentity } from '@/flavours/polyam/identity_context';
 import { openNewComposer } from '@/flavours/polyam/reducers/slices/composer';
 import { selectUnreadNotificationGroupsCount } from '@/flavours/polyam/selectors/notifications';
@@ -47,12 +48,24 @@ export const RedesignNavigationPanel: React.FC<{ siteName?: string }> = ({
     dispatch(openNewComposer({ type: 'post' }));
   }, [dispatch]);
 
+  const { sensor: topSensor, isInViewport: isScrolledToTop } = useScrollSensor({
+    placement: 'top',
+    // Only show overlay fade after a bit of scrolling, as the nav header has
+    // a bit of bottom spacing where the fade isn't needed yet
+    tolerance: 36,
+  });
+  const { sensor: bottomSensor, isInViewport: isScrolledToBottom } =
+    useScrollSensor({
+      placement: 'bottom',
+    });
+
   return (
     <nav
       className={classes.root}
       aria-label={intl.formatMessage(messages.main)}
     >
-      <NavigationHeader siteName={siteName} />
+      {topSensor}
+      <NavigationHeader siteName={siteName} isStuck={isScrolledToTop} />
       {signedIn && (
         <>
           <ul className={classes.list}>
@@ -102,12 +115,13 @@ export const RedesignNavigationPanel: React.FC<{ siteName?: string }> = ({
               <FormattedMessage id='tabs_bar.saved' defaultMessage='Saved' />
             </NavigationLink>
           </ul>
-          <footer className={classes.footer}>
+          <footer className={classes.footer} data-stuck={!isScrolledToBottom}>
             <NavigationAccountCardAndMenu />
             <NavigationFooterLinks siteName={siteName} />
           </footer>
         </>
       )}
+      {bottomSensor}
     </nav>
   );
 };
