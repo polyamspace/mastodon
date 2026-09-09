@@ -1,4 +1,5 @@
 @use '@/flavours/polyam/styles/mastodon/mixins';
+@use '@/flavours/polyam/styles/mastodon/variables';
 
 .card {
   @include mixins.elevation-1;
@@ -48,6 +49,7 @@
 
   --cursor: pointer;
 
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   border-radius: var(--radius-3);
@@ -71,6 +73,10 @@
     cursor: inherit;
     font-weight: inherit;
     font-size: var(--fs-14);
+  }
+
+  @media (width < variables.$mobile-menu-breakpoint) {
+    min-height: 48px;
   }
 
   &:hover {

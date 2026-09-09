@@ -4,6 +4,9 @@ import classNames from 'classnames';
 
 import type { Merge } from 'type-fest';
 
+import { useBreakpoint } from '@/flavours/polyam/features/ui/hooks/useBreakpoint';
+
+import { BottomSheet } from '../bottom_sheet';
 import { Popover } from '../popover';
 import type { PopoverProps } from '../popover';
 
@@ -68,6 +71,16 @@ export const PopoverMenuCard = <As extends React.ElementType>({
   className,
   ...props
 }: PopoverMenuCardProps<As>) => {
+  const isMobile = useBreakpoint('openable');
+
+  if (isMobile && isOpen) {
+    return (
+      <BottomSheet {...props} onClose={onClose}>
+        {children}
+      </BottomSheet>
+    );
+  }
+
   return (
     <Popover
       isOpen={isOpen}
