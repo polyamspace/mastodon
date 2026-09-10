@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 import classNames from 'classnames';
 
 import type { Merge } from 'type-fest';
 
 import { useBreakpoint } from '@/flavours/polyam/features/ui/hooks/useBreakpoint';
+import { useMergedRefs } from '@/flavours/polyam/hooks/useMergedRefs';
 
 import { BottomSheet } from '../bottom_sheet';
 import { Popover } from '../popover';
@@ -31,12 +33,30 @@ export const MenuCard = <As extends React.ElementType>({
   elevation = 1,
   maxWidth,
   style,
+  // By default, `MenuCard` opens itself on the top layer using the
+  // native popover API. Set this prop to `undefined` to disable this.
+  popover = 'manual',
   ...props
 }: MenuCardProps<As>) => {
   const Component = asComp ?? 'div';
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    if (popover !== 'manual' || !card || !isPopoverAPISupported()) return;
+
+    card.showPopover();
+
+    return () => {
+      card.hidePopover();
+    };
+  }, [popover]);
+
   return (
     <Component
       {...props}
+      ref={useMergedRefs(props.ref, cardRef)}
+      popover={popover}
       className={classNames(className, classes.card)}
       data-elevation={elevation}
       style={
@@ -51,6 +71,10 @@ export const MenuCard = <As extends React.ElementType>({
     </Component>
   );
 };
+
+function isPopoverAPISupported() {
+  return 'popover' in HTMLElement.prototype;
+}
 
 export type PopoverMenuCardProps<As extends React.ElementType> =
   MenuCardProps<As> & Omit<PopoverProps, 'children'>;

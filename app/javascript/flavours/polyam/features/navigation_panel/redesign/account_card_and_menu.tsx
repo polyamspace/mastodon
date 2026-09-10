@@ -63,7 +63,7 @@ export const NavigationAccountCardAndMenu: React.FC = () => {
         >
           <FormattedMessage id='tabs_bar.more' defaultMessage='More' />
         </MenuTrigger>
-        <MenuList placement='top' offset={8}>
+        <MenuList placement='top' offset={8} strategy='fixed'>
           <MenuItemLink to={accountBasePath} icon={UserIcon}>
             <FormattedMessage
               id='navigation_bar.profile'
