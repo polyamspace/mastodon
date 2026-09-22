@@ -7,6 +7,7 @@ import { isFulfilled } from '@reduxjs/toolkit';
 import ListAltIcon from '@/awesome-icons/solid/rectangle-list.svg?react';
 import CloseIcon from '@/awesome-icons/solid/xmark.svg?react';
 import { Toggle } from '@/flavours/polyam/components/form_fields';
+import { isRedesignEnabled } from '@/flavours/polyam/utils/environment';
 import { fetchLists } from 'flavours/polyam/actions/lists';
 import { createList } from 'flavours/polyam/actions/lists_typed';
 import {
@@ -26,6 +27,10 @@ const messages = defineMessages({
   newList: {
     id: 'lists.new_list_name',
     defaultMessage: 'New list name',
+  },
+  newFeed: {
+    id: 'custom_feeds.new_feed_name',
+    defaultMessage: 'New feed name',
   },
   createList: {
     id: 'lists.create',
@@ -104,7 +109,9 @@ const NewListItem: React.FC<{
           onChange={handleChange}
           maxLength={30}
           required
-          placeholder={intl.formatMessage(messages.newList)}
+          placeholder={intl.formatMessage(
+            isRedesignEnabled() ? messages.newFeed : messages.newList,
+          )}
         />
       </label>
 
@@ -184,11 +191,19 @@ const ListAdder: React.FC<{
         />
 
         <NavigationFocusTarget as='h1' className='dialog-modal__header__title'>
-          <FormattedMessage
-            id='lists.add_to_lists'
-            defaultMessage='Add {name} to lists'
-            values={{ name: <strong>@{account?.acct}</strong> }}
-          />
+          {isRedesignEnabled() ? (
+            <FormattedMessage
+              id='custom_feeds.add_to_feeds'
+              defaultMessage='Add {name} to custom feeds'
+              values={{ name: <strong>@{account?.acct}</strong> }}
+            />
+          ) : (
+            <FormattedMessage
+              id='lists.add_to_lists'
+              defaultMessage='Add {name} to lists'
+              values={{ name: <strong>@{account?.acct}</strong> }}
+            />
+          )}
         </NavigationFocusTarget>
       </div>
 
