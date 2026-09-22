@@ -7,8 +7,14 @@ import { Link } from 'react-router-dom';
 import type { ApiMentionJSON } from '@/flavours/polyam/api_types/statuses';
 import { getCollectionPath } from '@/flavours/polyam/features/collections/utils';
 import { useAppSelector } from '@/flavours/polyam/store';
+import { isRedesignEnabled } from '@/flavours/polyam/utils/environment';
 import type { OnElementHandler } from '@/flavours/polyam/utils/html';
 import { decode as decodeIDNA } from 'flavours/polyam/utils/idna';
+
+import { HashtagMenu } from '../hashtag_menu';
+import { MenuTrigger } from '../menu';
+
+import classes from './handled_link.module.scss';
 
 export interface HandledLinkProps {
   href: string;
@@ -141,6 +147,16 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
     !text.includes('%')
   ) {
     const hashtag = text.slice(1).trim();
+
+    if (isRedesignEnabled()) {
+      return (
+        <HashtagMenu tagId={hashtag} accountId={hashtagAccountId}>
+          <MenuTrigger as='button' className={classes.hashtag}>
+            {children}
+          </MenuTrigger>
+        </HashtagMenu>
+      );
+    }
 
     return (
       <Link
