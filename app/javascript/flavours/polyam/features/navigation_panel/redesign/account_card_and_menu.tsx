@@ -11,6 +11,8 @@ import {
   UsersThreeIcon,
   ProhibitIcon,
   SignOutIcon,
+  BellSlashIcon,
+  HandWavingIcon,
 } from '@phosphor-icons/react';
 
 import { openModal } from '@/flavours/polyam/actions/modal';
@@ -21,6 +23,7 @@ import {
   MenuItem,
   MenuItemDivider,
   MenuItemLink,
+  MenuItemGroup,
   MenuList,
   MenuTrigger,
 } from '@/flavours/polyam/components/menu';
@@ -63,7 +66,7 @@ export const NavigationAccountCardAndMenu: React.FC = () => {
         >
           <FormattedMessage id='tabs_bar.more' defaultMessage='More' />
         </MenuTrigger>
-        <MenuList placement='top' offset={8} strategy='fixed'>
+        <MenuList placement='top' offset={8} strategy='fixed' minWidth={220}>
           <MenuItemLink to={accountBasePath} icon={UserIcon}>
             <FormattedMessage
               id='navigation_bar.profile'
@@ -97,22 +100,48 @@ export const NavigationAccountCardAndMenu: React.FC = () => {
 
           <MenuItemDivider />
 
-          <MenuItemLink
-            to={`${accountBasePath}/followers`}
-            icon={UsersThreeIcon}
+          <MenuItemGroup
+            label={
+              <FormattedMessage
+                id='navigation_bar.relationships'
+                defaultMessage='Relationships'
+              />
+            }
           >
-            <FormattedMessage
-              id='navigation_bar.followers_and_following'
-              defaultMessage='Followers & Following'
-            />
-          </MenuItemLink>
+            <MenuItemLink
+              to={`${accountBasePath}/followers`}
+              icon={HandWavingIcon}
+            >
+              <FormattedMessage
+                id='navigation_bar.followers'
+                defaultMessage='Followers'
+              />
+            </MenuItemLink>
 
-          <MenuItemLink to='/blocks' icon={ProhibitIcon}>
-            <FormattedMessage
-              id='navigation_bar.blocked_accounts'
-              defaultMessage='Blocked accounts'
-            />
-          </MenuItemLink>
+            <MenuItemLink
+              to={`${accountBasePath}/following`}
+              icon={UsersThreeIcon}
+            >
+              <FormattedMessage
+                id='navigation_bar.following'
+                defaultMessage='Following'
+              />
+            </MenuItemLink>
+
+            <MenuItemLink to='/mutes' icon={BellSlashIcon}>
+              <FormattedMessage
+                id='navigation_bar.muted'
+                defaultMessage='Muted'
+              />
+            </MenuItemLink>
+
+            <MenuItemLink to='/blocks' icon={ProhibitIcon}>
+              <FormattedMessage
+                id='navigation_bar.blocked'
+                defaultMessage='Blocked'
+              />
+            </MenuItemLink>
+          </MenuItemGroup>
 
           <MenuItemDivider />
 

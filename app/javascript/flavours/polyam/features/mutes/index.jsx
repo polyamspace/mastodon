@@ -20,7 +20,7 @@ import ScrollableList from '@/flavours/polyam/components/scrollable_list';
 import { ColumnHeader } from '@/flavours/polyam/components/column/header';
 
 const messages = defineMessages({
-  heading: { id: 'column.mutes', defaultMessage: 'Muted users' },
+  heading: { id: 'column.muted_accounts', defaultMessage: 'Muted Accounts' },
 });
 
 const mapStateToProps = state => ({
