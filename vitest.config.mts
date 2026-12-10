@@ -45,6 +45,7 @@ const legacyTests: TestProjectInlineConfiguration = {
       'log/**',
       'public/**',
       'tmp/**',
+      'mastodon/**',
     ],
     globals: true,
     setupFiles: ['fake-indexeddb/auto'],
