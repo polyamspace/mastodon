@@ -3,7 +3,7 @@
 
 import type { PartialDeep } from 'type-fest';
 
-import type { RootState } from '@/mastodon/store';
+import type { RootState } from '@/flavours/polyam/store';
 
 // See: https://github.com/storybookjs/storybook/blob/v9.0.4/code/addons/vitest/package.json#L70-L76
 declare module '@storybook/addon-vitest/vitest-plugin' {
