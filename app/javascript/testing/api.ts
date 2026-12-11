@@ -3,8 +3,8 @@ import type { UnhandledFrameHandle } from 'msw';
 import { http, HttpResponse } from 'msw/http';
 import { action } from 'storybook/actions';
 
-import type { MediaAttachmentType } from '@/mastodon/api_types/media_attachments';
-import { toSupportedLocale } from '@/mastodon/features/emoji/locale';
+import type { MediaAttachmentType } from '@/flavours/polyam/api_types/media_attachments';
+import { toSupportedLocale } from '@/flavours/polyam/features/emoji/locale';
 
 import {
   customEmojiFactory,

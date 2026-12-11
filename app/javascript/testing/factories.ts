@@ -2,8 +2,8 @@ import { fromJS } from 'immutable';
 
 import type { PartialDeep } from 'type-fest';
 
-import { normalizeStatus } from '@/mastodon/actions/importer/statuses';
-import type { ApiCollectionJSON } from '@/mastodon/api_types/collections';
+import { normalizeStatus } from '@/flavours/polyam/actions/importer/statuses';
+import type { ApiCollectionJSON } from '@/flavours/polyam/api_types/collections';
 import type {
   ApiAudioAttachmentJSON,
   ApiGifvAttachmentJSON,
@@ -11,28 +11,28 @@ import type {
   ApiMediaAttachmentJSON,
   ApiVideoAttachmentJSON,
   BaseApiMediaAttachmentJSON,
-} from '@/mastodon/api_types/media_attachments';
-import type { ApiPollJSON } from '@/mastodon/api_types/polls';
-import type { ApiQuotedStatusJSON } from '@/mastodon/api_types/quotes';
-import type { ApiRelationshipJSON } from '@/mastodon/api_types/relationships';
+} from '@/flavours/polyam/api_types/media_attachments';
+import type { ApiPollJSON } from '@/flavours/polyam/api_types/polls';
+import type { ApiQuotedStatusJSON } from '@/flavours/polyam/api_types/quotes';
+import type { ApiRelationshipJSON } from '@/flavours/polyam/api_types/relationships';
 import type {
   ApiPreviewCardJSON,
   ApiStatusJSON,
-} from '@/mastodon/api_types/statuses';
+} from '@/flavours/polyam/api_types/statuses';
 import type {
   CustomEmojiData,
   UnicodeEmojiData,
-} from '@/mastodon/features/emoji/types';
-import type { AccountShapeFull } from '@/mastodon/models/account';
+} from '@/flavours/polyam/features/emoji/types';
+import type { AccountShapeFull } from '@/flavours/polyam/models/account';
 import {
   accountDefaultValues,
   createAccountFromServerJSON,
-} from '@/mastodon/models/account';
-import type { AnnualReport } from '@/mastodon/models/annual_report';
-import { CustomEmojiFactory } from '@/mastodon/models/custom_emoji';
-import type { Poll } from '@/mastodon/models/poll';
-import type { Status } from '@/mastodon/models/status';
-import type { ApiAccountJSON } from 'mastodon/api_types/accounts';
+} from '@/flavours/polyam/models/account';
+import type { AnnualReport } from '@/flavours/polyam/models/annual_report';
+import { CustomEmojiFactory } from '@/flavours/polyam/models/custom_emoji';
+import type { Poll } from '@/flavours/polyam/models/poll';
+import type { Status } from '@/flavours/polyam/models/status';
+import type { ApiAccountJSON } from 'flavours/polyam/api_types/accounts';
 
 /**
  * Naming conventions for factories:
@@ -137,11 +137,13 @@ export const statusFactoryAPI: FactoryFunction<ApiStatusJSON> = ({
   reblogs_count: 0,
   quotes_count: 0,
   favourites_count: 0,
+  reactions_count: 0, // Polyam
   account: accountFactoryAPI(),
   media_attachments: [],
   mentions: [],
   tags: [],
   emojis: [],
+  reactions: [], // Polyam
   tagged_collections: [],
   content:
     data.text
