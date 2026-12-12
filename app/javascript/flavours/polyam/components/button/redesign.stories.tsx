@@ -4,8 +4,9 @@ import { fn } from 'storybook/test';
 import ChatIcon from '@/awesome-icons/solid/comment-dots.svg?react';
 import DownloadIcon from '@/awesome-icons/solid/download.svg?react';
 import HeadphonesIcon from '@/awesome-icons/solid/headphones.svg?react';
+import { useToggle } from '@/flavours/polyam/hooks/useToggle';
 
-import { Button, IconButton } from './redesign';
+import { Button, IconButton, ToggleButton, ToggleIconButton } from './redesign';
 
 const iconArgType = {
   control: 'select',
@@ -91,5 +92,26 @@ export const Link: Story = {
   args: {
     as: 'link',
     to: '/example',
+  },
+};
+
+export const Toggle: Story = {
+  render(args) {
+    const [active, { onToggle }] = useToggle();
+    return <ToggleButton {...args} active={active} onClick={onToggle} />;
+  },
+};
+
+export const ToggleIcon: Story = {
+  render(args) {
+    const [active, { onToggle }] = useToggle();
+    return (
+      <ToggleIconButton
+        {...args}
+        active={active}
+        onClick={onToggle}
+        icon={args.leadingIcon ?? ChatIcon}
+      />
+    );
   },
 };

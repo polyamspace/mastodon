@@ -27,7 +27,7 @@ export type MenuCardProps<As extends React.ElementType> = Merge<
   React.ComponentProps<As>
 >;
 
-export const MenuCard = <As extends React.ElementType>({
+export const MenuCard = <As extends React.ElementType = 'div'>({
   as: asComp,
   children,
   className,
