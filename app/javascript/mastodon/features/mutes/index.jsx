@@ -21,7 +21,7 @@ import { ColumnHeader } from '@/mastodon/components/column/header';
 
 
 const messages = defineMessages({
-  heading: { id: 'column.mutes', defaultMessage: 'Muted users' },
+  heading: { id: 'column.muted_accounts', defaultMessage: 'Muted Accounts' },
 });
 
 const mapStateToProps = state => ({
