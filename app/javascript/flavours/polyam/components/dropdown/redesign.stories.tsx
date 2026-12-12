@@ -14,13 +14,13 @@ import { useToggle } from '@/flavours/polyam/hooks/useToggle';
 import { Button } from '../button/redesign';
 import { ToggleField } from '../form_fields/redesign';
 
-import type { DropdownProps } from './redesign';
 import {
   Dropdown,
   DropdownItem,
   DropdownItemButton,
   DropdownPopover,
 } from './redesign';
+import type { DropdownProps } from './redesign';
 
 const meta = {
   title: 'Redesign/Dropdown',

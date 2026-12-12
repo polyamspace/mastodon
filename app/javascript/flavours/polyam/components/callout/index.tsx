@@ -10,8 +10,8 @@ import InfoIcon from '@/awesome-icons/solid/circle-info.svg?react';
 import WarningIcon from '@/awesome-icons/solid/triangle-exclamation.svg?react';
 import CloseIcon from '@/awesome-icons/solid/xmark.svg?react';
 
-import type { IconProp } from '../icon';
 import { Icon } from '../icon';
+import type { IconProp } from '../icon';
 import { IconButton } from '../icon_button';
 
 import classes from './styles.module.css';

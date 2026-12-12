@@ -7,8 +7,8 @@ import { editStatus } from 'flavours/polyam/actions/statuses';
 import type { Status } from 'flavours/polyam/models/status';
 import { useAppDispatch, useAppSelector } from 'flavours/polyam/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const editMessages = defineMessages({
   title: {

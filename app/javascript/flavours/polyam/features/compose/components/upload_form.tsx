@@ -8,13 +8,6 @@ import type {
   List as ImmutableList,
 } from 'immutable';
 
-import type {
-  DragStartEvent,
-  DragEndEvent,
-  UniqueIdentifier,
-  Announcements,
-  ScreenReaderInstructions,
-} from '@dnd-kit/core';
 import {
   DndContext,
   closestCenter,
@@ -23,6 +16,13 @@ import {
   useSensor,
   useSensors,
   DragOverlay,
+} from '@dnd-kit/core';
+import type {
+  DragStartEvent,
+  DragEndEvent,
+  UniqueIdentifier,
+  Announcements,
+  ScreenReaderInstructions,
 } from '@dnd-kit/core';
 import {
   SortableContext,

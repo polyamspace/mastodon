@@ -5,6 +5,7 @@ import { expect } from 'storybook/test';
 
 import type { HandlerMap } from '.';
 import { Hotkeys } from '.';
+import type { HotkeyHandlerMap } from '.';
 
 const meta = {
   title: 'Components/Hotkeys',

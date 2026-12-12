@@ -4,19 +4,19 @@ import { useCallback, useMemo } from 'react';
 import type { MessageDescriptor } from 'react-intl';
 import { useIntl } from 'react-intl';
 
-import type {
-  Announcements,
-  DragEndEvent,
-  DragStartEvent,
-  ScreenReaderInstructions,
-  UniqueIdentifier,
-} from '@dnd-kit/core';
 import {
   DndContext,
   KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
+} from '@dnd-kit/core';
+import type {
+  Announcements,
+  DragEndEvent,
+  DragStartEvent,
+  ScreenReaderInstructions,
+  UniqueIdentifier,
 } from '@dnd-kit/core';
 import {
   restrictToParentElement,

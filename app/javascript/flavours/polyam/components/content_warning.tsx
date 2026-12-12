@@ -1,8 +1,8 @@
 import { useStatus } from '../hooks/useStatus';
 
 import { EmojiHTML } from './emoji/html';
-import type { IconName } from './media_icon';
 import { MediaIcon } from './media_icon';
+import type { IconName } from './media_icon';
 import { StatusBanner, BannerVariant } from './status_banner';
 
 export const ContentWarning: React.FC<{

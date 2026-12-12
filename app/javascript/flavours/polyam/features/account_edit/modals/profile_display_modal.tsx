@@ -9,8 +9,8 @@ import { LoadingIndicator } from '@/flavours/polyam/components/loading_indicator
 import { patchProfile } from '@/flavours/polyam/reducers/slices/profile_edit';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
-import type { DialogModalProps } from '../../ui/components/dialog_modal';
 import { DialogModal } from '../../ui/components/dialog_modal';
+import type { DialogModalProps } from '../../ui/components/dialog_modal';
 import { messages } from '../index';
 
 import classes from './styles.module.scss';

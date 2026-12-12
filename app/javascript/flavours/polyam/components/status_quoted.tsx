@@ -21,8 +21,8 @@ import { useAppDispatch, useAppSelector } from 'flavours/polyam/store';
 
 import { Button } from './button';
 import { IconButton } from './icon_button';
-import type { StatusHeaderRenderFn } from './status/header';
 import { StatusHeader } from './status/header';
+import type { StatusHeaderRenderFn } from './status/header';
 import { TypedStatusContainer } from './status/types';
 import type { StatusContainerProps, StatusContextType } from './status/types';
 

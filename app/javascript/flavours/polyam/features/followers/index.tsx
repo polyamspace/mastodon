@@ -16,8 +16,8 @@ import { me } from '@/flavours/polyam/initial_state';
 import { selectUserListWithoutMe } from '@/flavours/polyam/selectors/user_lists';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
-import type { EmptyMessageProps } from './components/empty';
 import { BaseEmptyMessage } from './components/empty';
+import type { EmptyMessageProps } from './components/empty';
 import { AccountListHeader } from './components/header';
 import { AccountList } from './components/list';
 

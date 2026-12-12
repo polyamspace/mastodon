@@ -19,8 +19,8 @@ import { StatusActionBar } from './action_bar';
 import { StatusAttachments } from './attachments';
 import { StatusContent } from './content';
 import { StatusHeader } from './header';
-import type { StatusHandlers } from './hooks';
 import { useStatusHandlers, useTextForScreenReader } from './hooks';
+import type { StatusHandlers } from './hooks';
 import { StatusPrepend } from './prepend';
 import type { StatusContainerProps, StatusContextType } from './types';
 

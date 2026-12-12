@@ -15,8 +15,8 @@ import { useRelationship } from '@/flavours/polyam/hooks/useRelationship';
 import { selectUserListWithoutMe } from '@/flavours/polyam/selectors/user_lists';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
-import type { EmptyMessageProps } from '../followers/components/empty';
 import { BaseEmptyMessage } from '../followers/components/empty';
+import type { EmptyMessageProps } from '../followers/components/empty';
 import { AccountListHeader } from '../followers/components/header';
 import { AccountList } from '../followers/components/list';
 

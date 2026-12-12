@@ -7,8 +7,8 @@ import { Link } from 'react-router-dom';
 import type { LinkProps } from 'react-router-dom';
 
 import { CircularProgress } from '../circular_progress';
-import type { IconProp } from '../icon';
 import { Icon } from '../icon';
+import type { IconProp } from '../icon';
 
 import classes from './redesign.module.scss';
 

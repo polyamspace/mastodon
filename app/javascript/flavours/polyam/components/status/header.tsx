@@ -13,8 +13,8 @@ import { useAppSelector } from '@/flavours/polyam/store';
 
 import { Avatar } from '../avatar';
 import { AvatarOverlay } from '../avatar_overlay';
-import type { DisplayNameProps } from '../display_name';
 import { LinkedDisplayName } from '../display_name';
+import type { DisplayNameProps } from '../display_name';
 
 export interface StatusHeaderProps {
   statusId: string;

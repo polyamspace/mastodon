@@ -12,8 +12,8 @@ import {
 } from '@/testing/factories';
 
 import { StatusAttachments } from './attachments';
-import type { AttachmentArgs } from './testing';
 import { attachmentArgTypes, attachmentFactory } from './testing';
+import type { AttachmentArgs } from './testing';
 
 interface StatusAttachmentsStoryProps extends AttachmentArgs {
   isFiltered: boolean;

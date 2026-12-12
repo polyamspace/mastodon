@@ -6,8 +6,8 @@ import type { Merge } from 'type-fest';
 
 import { Icon } from '../icon';
 import type { IconProp } from '../icon';
-import type { PopoverProps } from '../popover';
 import { Popover } from '../popover';
+import type { PopoverProps } from '../popover';
 
 import classes from './redesign.module.scss';
 

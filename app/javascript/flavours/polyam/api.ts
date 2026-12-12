@@ -1,10 +1,10 @@
+import axios from 'axios';
 import type {
   AxiosError,
   AxiosResponse,
   Method,
   RawAxiosRequestHeaders,
 } from 'axios';
-import axios from 'axios';
 import LinkHeader from 'http-link-header';
 
 import { getAccessToken } from './initial_state';

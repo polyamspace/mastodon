@@ -17,8 +17,8 @@ import type { ActionMenuItem } from '@/flavours/polyam/models/dropdown_menu';
 import { selectStatusConditions } from '@/flavours/polyam/selectors/statuses';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
 
-import type { RenderItemFn } from '../dropdown_menu';
 import { Dropdown, DropdownMenuItemContent } from '../dropdown_menu';
+import type { RenderItemFn } from '../dropdown_menu';
 import { IconButton } from '../icon_button';
 
 import { boostItemState, messages, quoteItemState } from './boost_button_utils';

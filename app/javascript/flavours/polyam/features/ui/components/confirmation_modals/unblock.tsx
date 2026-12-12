@@ -6,8 +6,8 @@ import { unblockAccount } from 'flavours/polyam/actions/accounts';
 import type { Account } from 'flavours/polyam/models/account';
 import { useAppDispatch } from 'flavours/polyam/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   unblockConfirm: {

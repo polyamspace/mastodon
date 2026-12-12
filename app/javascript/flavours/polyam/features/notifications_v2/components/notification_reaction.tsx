@@ -6,8 +6,8 @@ import ReactionIcon from '@/awesome-icons/solid/face-grin-wide.svg?react';
 import type { NotificationGroupReaction } from 'flavours/polyam/models/notification_group';
 import { useAppSelector } from 'flavours/polyam/store';
 
-import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
+import type { LabelRenderer } from './notification_group_with_status';
 
 const labelRenderer: LabelRenderer = (displayedName, total, seeMoreHref) => {
   if (total === 1)

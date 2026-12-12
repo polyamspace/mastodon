@@ -1,11 +1,5 @@
 import { useEffect } from 'react';
 
-import type {
-  ReferenceType,
-  Placement,
-  OffsetOptions,
-  Strategy,
-} from '@floating-ui/react-dom';
 import {
   useFloating,
   autoUpdate,
@@ -15,6 +9,12 @@ import {
   flip as flipMiddleware,
   size,
   hide,
+} from '@floating-ui/react-dom';
+import type {
+  ReferenceType,
+  Placement,
+  OffsetOptions,
+  Strategy,
 } from '@floating-ui/react-dom';
 
 import { useOnClickOutside } from '@/flavours/polyam/hooks/useOnClickOutside';

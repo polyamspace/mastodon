@@ -3,8 +3,8 @@ import { forwardRef } from 'react';
 
 import classNames from 'classnames';
 
-import type { CommonFieldWrapperProps } from './form_field_wrapper';
 import { FormFieldWrapper } from './form_field_wrapper';
+import type { CommonFieldWrapperProps } from './form_field_wrapper';
 import classes from './toggle.module.css';
 
 type Props = Omit<ComponentPropsWithoutRef<'input'>, 'type'> & {

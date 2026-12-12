@@ -8,8 +8,8 @@ import { removeColumn } from 'flavours/polyam/actions/columns';
 import { deleteList } from 'flavours/polyam/actions/lists';
 import { useAppDispatch } from 'flavours/polyam/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   deleteListTitle: {

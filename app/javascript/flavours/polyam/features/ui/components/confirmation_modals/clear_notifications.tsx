@@ -5,8 +5,8 @@ import { defineMessages, useIntl } from 'react-intl';
 import { clearNotifications } from 'flavours/polyam/actions/notification_groups';
 import { useAppDispatch } from 'flavours/polyam/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   clearTitle: {

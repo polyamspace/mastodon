@@ -3,8 +3,8 @@ import { FormattedMessage } from 'react-intl';
 import PersonAddIcon from '@/awesome-icons/solid/user-plus.svg?react';
 import type { NotificationGroupAdminSignUp } from 'flavours/polyam/models/notification_group';
 
-import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
+import type { LabelRenderer } from './notification_group_with_status';
 
 const labelRenderer: LabelRenderer = (displayedName, total) => {
   if (total === 1)

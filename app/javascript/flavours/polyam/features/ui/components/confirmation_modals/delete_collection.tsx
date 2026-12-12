@@ -9,8 +9,8 @@ import { me } from '@/flavours/polyam/initial_state';
 import { deleteCollection } from 'flavours/polyam/reducers/slices/collections';
 import { useAppDispatch } from 'flavours/polyam/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   deleteListTitle: {

@@ -22,8 +22,8 @@ import {
   useAppSelector,
 } from '@/flavours/polyam/store';
 
-import type { OnEmojiPick } from './emoji';
 import { ComposeEmojiButton } from './emoji';
+import type { OnEmojiPick } from './emoji';
 import {
   selectComposeAttachments,
   selectComposeCanSubmit,

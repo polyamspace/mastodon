@@ -52,6 +52,27 @@ export const Upload: React.FC<{
   );
   const userAvatar = useAppSelector(selectUserAvatar);
 
+export const Upload: React.FC<{
+  id: string;
+  dragging?: boolean;
+  draggable?: boolean;
+  overlay?: boolean;
+  tall?: boolean;
+  wide?: boolean;
+}> = ({ id, dragging, draggable = true, overlay, tall, wide }) => {
+  const dispatch = useAppDispatch();
+  const media = useAppSelector((state) =>
+    (
+      (state.compose as ImmutableMap<string, unknown>).get(
+        'media_attachments',
+      ) as ImmutableList<MediaAttachment>
+    ).find((item) => item.get('id') === id),
+  );
+  const sensitive = useAppSelector(
+    (state) => state.compose.get('spoiler') as boolean,
+  );
+  const userAvatar = useAppSelector(selectUserAvatar);
+
   const handleUndoClick = useCallback(() => {
     dispatch(undoUploadCompose(id));
   }, [dispatch, id]);

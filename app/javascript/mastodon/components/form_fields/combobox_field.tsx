@@ -22,6 +22,7 @@ import { IconButton } from 'mastodon/components/icon_button';
 
 import { LoadingIndicator } from '../loading_indicator';
 import { Popover } from '../popover';
+import type { PopoverProps } from '../popover';
 
 import classes from './combobox.module.scss';
 import { FormFieldWrapper } from './form_field_wrapper';
