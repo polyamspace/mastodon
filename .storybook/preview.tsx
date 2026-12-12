@@ -16,11 +16,11 @@ import {
   importCustomEmojiData,
   importLegacyShortcodes,
   importEmojiData,
-} from '@/mastodon/features/emoji/loader';
-import { IdentityContext } from '@/mastodon/identity_context';
-import type { LocaleData } from '@/mastodon/locales';
-import { reducerWithInitialState } from '@/mastodon/reducers';
-import { defaultMiddleware } from '@/mastodon/store/store';
+} from '@/flavours/polyam/features/emoji/loader';
+import { IdentityContext } from '@/flavours/polyam/identity_context';
+import type { LocaleData } from '@/flavours/polyam/locales';
+import { reducerWithInitialState } from '@/flavours/polyam/reducers';
+import { defaultMiddleware } from '@/flavours/polyam/store/store';
 import { mockHandlers, unhandledFrameHandler } from '@/testing/api';
 
 import { modes } from './modes';

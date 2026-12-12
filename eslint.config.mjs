@@ -111,7 +111,10 @@ export const baseConfig = [
             },
             // Forbid imports from vanilla and glitch in polyam flavour
             {
-              target: 'app/javascript/flavours/polyam/',
+              target: [
+                'app/javascript/flavours/polyam/',
+                'app/javascript/testing/',
+              ],
               from: [
                 'app/javascript/mastodon/',
                 'app/javascript/flavours/glitch/',
