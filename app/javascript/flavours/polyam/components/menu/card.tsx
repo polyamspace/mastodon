@@ -22,6 +22,7 @@ export type MenuCardProps<As extends React.ElementType> = Merge<
     elevation?: 1 | 2;
     maxWidth?: number | string;
     style?: React.CSSProperties;
+    popover?: React.HTMLAttributes<As>['popover'];
   },
   React.ComponentProps<As>
 >;
