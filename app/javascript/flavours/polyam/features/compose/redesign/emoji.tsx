@@ -12,7 +12,7 @@ import { emojiUse } from '@/flavours/polyam/actions/emojis';
 import { changeSetting } from '@/flavours/polyam/actions/settings';
 import { IconButton } from '@/flavours/polyam/components/button/redesign';
 import { CircularProgress } from '@/flavours/polyam/components/circular_progress';
-import { Dropdown } from '@/flavours/polyam/components/dropdown/redesign';
+import { MenuCard } from '@/flavours/polyam/components/menu/card';
 import type { PopoverChildProps } from '@/flavours/polyam/components/popover';
 import { Popover } from '@/flavours/polyam/components/popover';
 import { useToggle } from '@/flavours/polyam/hooks/useToggle';
@@ -163,7 +163,7 @@ const ComposeEmojiDropdown: React.FC<
   );
 
   return (
-    <Dropdown
+    <MenuCard
       {...props}
       className={classNames(
         'dropdown-animation',
@@ -218,7 +218,7 @@ const ComposeEmojiDropdown: React.FC<
           </div>
         </div>
       </Suspense>
-    </Dropdown>
+    </MenuCard>
   );
 };
 

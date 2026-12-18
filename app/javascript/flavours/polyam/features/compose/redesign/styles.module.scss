@@ -62,14 +62,6 @@
   }
 }
 
-.dropdownItemControl {
-  @include mixins.type-body-compact;
-
-  color: inherit;
-  width: 100%;
-  user-select: none;
-}
-
 .editorWrapper {
   --fade-size: var(--space-6);
 
@@ -77,7 +69,6 @@
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   scrollbar-width: thin;
   overscroll-behavior-y: contain;
   position: relative;
@@ -93,13 +84,13 @@
     position: sticky;
     bottom: 0;
     flex-shrink: 0;
-    margin-top: calc((-1 * var(--fade-size)) - var(--space-4));
+    margin-top: calc(-1 * var(--fade-size));
     opacity: 0;
     pointer-events: none;
     transition: opacity 200ms;
   }
 
-  &[data-scroll-down]::after {
+  &[data-scroll-down='true']::after {
     opacity: 1;
   }
 }
@@ -129,6 +120,10 @@
   }
 }
 
+.attachments {
+  margin-top: var(--space-4);
+}
+
 .footer {
   display: flex;
   align-items: center;
@@ -147,25 +142,6 @@
 
 .counterError {
   color: var(--color-text-error);
-}
-
-.visibilityFieldset {
-  display: block;
-
-  [data-label] {
-    @include mixins.type-caption;
-
-    color: var(--color-text-tertiary);
-    padding: var(--space-2) var(--space-3) 0;
-  }
-
-  [data-fields] {
-    display: block;
-  }
-
-  [role='status'] {
-    margin-top: 0;
-  }
 }
 
 .languageMenu {

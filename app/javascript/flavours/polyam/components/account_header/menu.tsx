@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import type { FC } from 'react';
 
-import { defineMessages, useIntl } from 'react-intl';
+import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
+
+import { DotsThreeIcon } from '@phosphor-icons/react';
 
 import BlockIcon from '@/awesome-icons/solid/ban.svg?react';
 import ReportIcon from '@/awesome-icons/solid/circle-exclamation.svg?react';
@@ -30,6 +32,13 @@ import {
 import { openModal } from '@/flavours/polyam/actions/modal';
 import { initMuteModal } from '@/flavours/polyam/actions/mutes';
 import { initReport } from '@/flavours/polyam/actions/reports';
+import { IconButton } from '@/flavours/polyam/components/button/redesign';
+import {
+  Menu,
+  MenuList,
+  MenuTrigger,
+  LegacyDropdownMenuItems,
+} from '@/flavours/polyam/components/menu';
 import {
   canAccountBeAdded,
   canAccountBeAddedByFollowers,
@@ -37,7 +46,7 @@ import {
 import { useAccount } from '@/flavours/polyam/hooks/useAccount';
 import { useIdentity } from '@/flavours/polyam/identity_context';
 import type { Account } from '@/flavours/polyam/models/account';
-import type { MenuItem } from '@/flavours/polyam/models/dropdown_menu';
+import type { MenuItem as DropdownMenuItem } from '@/flavours/polyam/models/dropdown_menu';
 import type { Relationship } from '@/flavours/polyam/models/relationship';
 import {
   PERMISSION_MANAGE_FEDERATION,
@@ -45,6 +54,7 @@ import {
 } from '@/flavours/polyam/permissions';
 import type { AppDispatch } from '@/flavours/polyam/store';
 import { useAppDispatch, useAppSelector } from '@/flavours/polyam/store';
+import { isRedesignEnabled } from '@/flavours/polyam/utils/environment';
 
 import { Dropdown } from '../dropdown_menu';
 
@@ -78,15 +88,37 @@ export const AccountMenu: FC<{ accountId: string }> = ({ accountId }) => {
       dispatch,
     });
   }, [account, signedIn, isMe, permissions, intl, relationship, dispatch]);
-  return (
-    <Dropdown
-      disabled={menuItems.length === 0}
-      items={menuItems}
-      icon='ellipsis-v'
-      iconComponent={MoreHorizIcon}
-      className={classes.buttonMenu}
-    />
-  );
+
+  if (isRedesignEnabled()) {
+    return (
+      <Menu>
+        <MenuTrigger
+          as={IconButton}
+          size='sm'
+          icon={DotsThreeIcon}
+          disabled={menuItems.length === 0}
+        >
+          <FormattedMessage
+            id='account.menu.label'
+            defaultMessage='More account options'
+          />
+        </MenuTrigger>
+        <MenuList>
+          <LegacyDropdownMenuItems items={menuItems} />
+        </MenuList>
+      </Menu>
+    );
+  } else {
+    return (
+      <Dropdown
+        disabled={menuItems.length === 0}
+        items={menuItems}
+        icon='ellipsis-v'
+        iconComponent={MoreHorizIcon}
+        className={classes.buttonMenu}
+      />
+    );
+  }
 };
 
 interface MenuItemsParams {
@@ -221,6 +253,10 @@ const redesignMessages = defineMessages({
     id: 'account.menu.add_to_list',
     defaultMessage: 'Add to list…',
   },
+  addToCustomFeed: {
+    id: 'account.menu.add_to_feed',
+    defaultMessage: 'Add to custom feed…',
+  },
   addToCollection: {
     id: 'account.menu.add_to_collection',
     defaultMessage: 'Add to collection…',
@@ -246,8 +282,8 @@ function getMenuItems({
   intl,
   relationship,
   dispatch,
-}: MenuItemsParams): MenuItem[] {
-  const items: MenuItem[] = [];
+}: MenuItemsParams): DropdownMenuItem[] {
+  const items: DropdownMenuItem[] = [];
   const isRemote = account.acct !== account.username;
   const remoteDomain = isRemote ? account.acct.split('@')[1] : null;
 

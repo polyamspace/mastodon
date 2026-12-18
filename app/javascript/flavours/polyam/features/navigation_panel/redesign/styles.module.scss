@@ -1,6 +1,7 @@
 @use '@/flavours/polyam/styles/mastodon/mixins';
 
 .root {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
